@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description"
+    content="Fast Structural Representation and Structure-aware Loop Closing for Visual SLAM.">
+<meta name="keywords" content="SH-FS, Visual SLAM, Loop Closing, Structure-aware">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SH-FS: Fast Structural Representation for Visual SLAM</title>
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+    rel="stylesheet">
+    <link rel="stylesheet" href="static/css/bulma.min.css">
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link href="static/css/style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+<section class="hero">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <h1 class="title is-1 publication-title">Fast Structural Representation and Structure-aware Loop Closing for Visual SLAM</h1>
+                <div class="is-size-5 publication-authors">
+                  <span class="author-block">
+                    Shuxiang Xie<sup>1, 2</sup>,</span>
+                  <span class="author-block">
+                    Ryoichi Ishikawa<sup>1</sup>,</span>
+                  <span class="author-block">
+                    Ken Sakurada<sup>2</sup>,</span>
+                  <span class="author-block">
+                    Masaki Onishi<sup>2</sup>,</span>
+                  <span class="author-block">
+                    Takeshi Oishi<sup>1</sup>
+                  </span>
+                </div>
+      
+                <div class="is-size-6 publication-authors mt-2">
+                  <span class="author-block"><sup>1</sup>The University of Tokyo,</span>
+                  <span class="author-block"><sup>2</sup>National Institute of Advanced Industrial Science and Technology (AIST)</span>
+                </div>
+      
+                <div class="column has-text-centered">
+                  <div class="publication-links">
+                    <!-- Paper Link. -->
+                    <span class="link-block">
+                      <a href="Xie_SH-FS_IROS2022_IEEE_copyright.pdf"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+                    <!-- Code Link. -->
+                    <span class="link-block">
+                      <a href="https://github.com/shxxie/LCSHFS"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fab fa-github"></i>
+                        </span>
+                        <span>Code</span>
+                      </a>
+                    </span>
+                    <!-- Video Link. -->
+                    <span class="link-block">
+                      <a href="#video"
+                         class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                            <i class="fas fa-video"></i>
+                        </span>
+                        <span>Video</span>
+                      </a>
+                    </span>
+                  </div>
+      
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+</section>
+
+<div class="centered-container">
+
+    <section class="section p0">
+        <!-- Teaser Image or Video -->
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column has-text-centered">
+                    <img src="static/images/overview.png" alt="SH-FS Teaser" class="img-fluid mb-4">
+                    <p class="subtitle has-text-centered">
+                        <!-- Overview of the SH-FS framework for structure-aware loop closing in visual SLAM. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section ">
+        <div class="columns is-centered has-text-centered">            
+            <h2 class="title is-3">
+                Abstract
+            </h2>
+        </div>
+        <p>
+            Visual SLAM systems often fail in indoor environments with strong perceptual aliasing, such as repetitive corridors and staircases, because loop closing modules can mistakenly connect visually similar but structurally different places. This paper proposes a structure-aware loop closing framework that uses a novel spherical harmonics–based fast structural representation (SH-FS) to model local 3D structure and free space around each keyframe using only sparse visual landmarks. By comparing these structural descriptors, the system filters out structurally inconsistent loop candidates and detects loop failures after pose graph optimization, preventing catastrophic map deformation. The method is lightweight, real-time, and can be integrated into existing pose-graph–based visual SLAM systems, significantly improving robustness under challenging indoor scenarios.
+        </p>
+    </section>
+    
+    <section class="section ">   
+        <div class="columns is-centered has-text-centered">
+                    <h2 class="title is-3">Method Overview</h2>
+        </div>         
+
+        <img src="static/images/general.png" alt="Method Overview Diagram" class="img-fluid mb-4">
+        <p class="mb-3">
+            Overview of the SH-FS framework for structure-aware loop closing in visual SLAM systems.</p>
+        
+        <div class="columns is-centered">
+            <div class="column">
+                <div class="content">
+                    <h2 class="title is-4">SH-FS Structural Representation</h2>
+                    <p>
+                        For each keyframe, SH-FS constructs a compact descriptor of local 3D structure by encoding free space carved out by sparse visual landmarks onto a virtual sphere. This structural information is then projected into spherical harmonics coefficients, creating a lightweight descriptor that captures the geometric context around the keyframe. The representation also includes a scalar radius of guaranteed free space, enabling efficient structural comparison between keyframes.
+                    </p>
+                </div>
+            </div>
+            <div class="column">
+                <h2 class="title is-4">Structure-aware Loop Closing</h2>
+                <div class="columns is-centered">
+                    <div class="column content">
+                        <p>
+                            The structural descriptors are used in two stages: (1) <strong>structure-aware loop detection</strong>, which rejects loop candidates whose structural descriptors differ too much from the current frame's neighborhood; and (2) <strong>structure-aware loop failure detection</strong>, which, after pose graph optimization, checks for impossible overlaps of free-space regions between distant keyframes. If structural violations are found, the loop closure is rejected and the map is rolled back, preventing catastrophic deformation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section " id="video">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                  <h2 class="title is-3">Video</h2>
+                  <div class="publication-video">
+                    <video controls width="100%">
+                      <source src="static/video/IROS22.mp4" type="video/mp4">
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </section>
+    <section class="section " id="BibTeX">
+        <div class="container is-centered content">
+          <h2 class="title">BibTeX</h2>
+          <pre><code>@inproceedings{xie2022fast,
+  title={Fast Structural Representation and Structure-aware Loop Closing for Visual SLAM},
+  author={Xie, Shuxiang and Ishikawa, Ryoichi and Sakurada, Ken and Onishi, Masaki and Oishi, Takeshi},
+  booktitle={2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year={2022},
+  organization={IEEE}
+}
+</code></pre>
+</div>
+</section>
+</div>
+<footer class="footer">
+    <div class="container">
+        <div class="content has-text-centered">
+            <a class="icon-link" href="Xie_SH-FS_IROS2022_IEEE_copyright.pdf">
+              <i class="fas fa-file-pdf"></i>
+            </a>
+            <a class="icon-link" href="#" class="external-link">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+                This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+            <p>
+                This webpage is built with the template from <a rel="license"
+                href="https://github.com/nerfies/nerfies.github.io"> NeRFies </a>. We sincerely thank <a rel="license"
+                href="https://keunhong.com/"> Keunhong Park </a> for developing and open-sourcing this template.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="static/js/script.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script defer src="./static/js/fontawesome.all.min.js"></script>
+<script src="./static/js/bulma-carousel.min.js"></script>
+<script src="./static/js/bulma-slider.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
